@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auth Debug</title>
+</head>
+<body>
+    <h1>Supabase Auth Debug</h1>
+    <div id="status"></div>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        
+        const supabaseUrl = 'https://zowtzwevhacmlovwpgmd.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpvd3R6d2V2aGFjbWxvdndwZ21kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMwMzMzMzksImV4cCI6MjA3ODYwOTMzOX0.q8mj6YXSBckO9y9LYVIq6Z2y6jl_POwodrVbJoVXGMA';
+        
+        const supabase = createClient(supabaseUrl, supabaseKey);
+        
+        const { data: { session } } = await supabase.auth.getSession();
+        
+        document.getElementById('status').innerHTML = `
+            <p>Session: ${session ? 'Active' : 'None'}</p>
+            <p>User: ${session?.user?.email || 'Not logged in'}</p>
+            <pre>${JSON.stringify(session, null, 2)}</pre>
+        `;
+    </script>
+</body>
+</html>
